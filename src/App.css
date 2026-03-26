@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+
+  background-image: url('./assets/background.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* BLUR BACKGROUND EFFECT */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  filter: blur(120px);
+  z-index: -1;
+}
+
+body::before {
+  top: -100px;
+  left: -100px;
+  background: rgba(0, 120, 212, 0.15);
+}
+
+body::after {
+  bottom: -100px;
+  right: -100px;
+  background: rgba(155, 81, 224, 0.15);
+}
+
+/* CENTER WRAPPER */
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.container {
+  padding: 0;
+}
+body::before,
+body::after {
+  width: 800px;
+  height: 800px;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* LOGIN BOX */
+.login-box {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  padding: 45px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* LOGO */
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.logo-img {
+  width: 32px;
+}
+
+.logo-text {
+  font-size: 26px;
+  font-weight: 600;
+  color: #5e5e5e;
+}
+
+/* TITLE */
+.title {
+  font-size: 28px;
+  font-weight: 500;
+  color: #000;
+  margin-bottom: 25px;
+}
+
+/* INPUT */
+.underline-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #8a8a8a;
+  padding: 12px 0;
+  margin-bottom: 22px;
+  font-size: 15px;
+  outline: none;
+  background: transparent;
+  color: #1a1a1a;
+  caret-color: #0067b8;
+  transition: border-color 0.2s ease;
+}
+
+.underline-input::placeholder {
+  color: #6b6b6b;
+}
+
+.underline-input:focus {
+  border-bottom: 2px solid #0067b8;
+}
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: #0067b8;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #005a9e;
+}
+
+/* LINKS */
+.link,
+.forgot,
+.back,
+.mfa-link,
+.mfa-more {
+  font-size: 13px;
+  color: #0067b8;
+  cursor: pointer;
+}
+
+.link,
+.forgot {
+  margin-top: 15px;
+}
+
+.back {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.mfa-link,
+.mfa-more {
+  margin-top: 10px;
+}
+
+.link:hover,
+.forgot:hover,
+.mfa-link:hover,
+.mfa-more:hover,
+.back:hover {
+  text-decoration: underline;
+  color: #666;
+}
+
+/* ERROR */
+.error {
+  color: #d13438;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* MFA TEXT */
+.mfa-text {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* OTP BOXES */
+.code-boxes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.code-box {
+  width: 40px;
+  height: 45px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #8a8a8a;
+  outline: none;
+  background: transparent;
+  color: #000;
+  caret-color: #0067b8;
+  transition: all 0.15s ease;
+}
+
+.code-box:hover {
+  border-color: #1a73e8;
+}
+
+.code-box:focus {
+  border: 2px solid #0067b8;
+  box-shadow: 0 0 0 2px rgba(0, 103, 184, 0.15);
+}
+
+/* MFA INFO */
+.mfa-info {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* =========================
+   📱 MOBILE
+========================= */
+@media (max-width: 600px) {
+  .login-box {
+    padding: 25px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .code-box {
+    width: 36px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .btn {
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   📱 TABLETS
+========================= */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .login-box {
+    max-width: 420px;
+    padding: 45px;
+  }
+
+  .title {
+    font-size: 27px;
+  }
+}
+
+/* =========================
+   💻 LARGE SCREENS
+========================= */
+@media (min-width: 1440px) {
+  .login-box {
+    max-width: 420px;
+  }
+}
